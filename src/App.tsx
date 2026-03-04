@@ -30,7 +30,7 @@ function App() {
     setIsSubmitting(true);
 
     // REPLACE THIS URL WITH YOUR N8N WEBHOOK URL
-    const WEBHOOK_URL = 'https://punnawich.app.n8n.cloud/webhook-test/line-booking';
+    const WEBHOOK_URL = 'https://punnawich.app.n8n.cloud/webhook/line-booking';
 
     try {
       await fetch(WEBHOOK_URL, {
