@@ -32,25 +32,20 @@ function App() {
     // REPLACE THIS URL WITH YOUR N8N WEBHOOK URL
     const WEBHOOK_URL = 'https://punnawich.app.n8n.cloud/webhook-test/line-booking';
 
-    if (WEBHOOK_URL !== 'https://punnawich.app.n8n.cloud/webhook-test/line-booking') {
-      try {
-        await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            service,
-            time,
-            contact
-          }),
-        });
-      } catch (error) {
-        console.error('Error submitting to webhook:', error);
-      }
-    } else {
-      // Simulate network request for demonstration if webhook not set
-      await new Promise(resolve => setTimeout(resolve, 800));
+    try {
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service,
+          time,
+          contact
+        }),
+      });
+    } catch (error) {
+      console.error('Error submitting to webhook:', error);
     }
 
     setIsSubmitting(false);
